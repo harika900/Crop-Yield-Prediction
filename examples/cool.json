@@ -1,0 +1,13 @@
+{
+  "texture": "Clay Loam",
+  "ph": 6.8,
+  "n_ppm": 29,
+  "p_ppm": 51,
+  "k_ppm": 210,
+  "om_pct": 4.5,
+  "rain_mm": 420,
+  "temp_c": 19,
+  "humidity_pct": 78,
+  "late_max_c": 27,
+  "hot_days": 3
+}

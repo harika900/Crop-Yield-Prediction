@@ -1,0 +1,99 @@
+{
+  "selected": "Random Forest",
+  "training_rows": 105,
+  "test_rows": 19,
+  "test": {
+    "rmse": 2.320765280402595,
+    "mae": 1.8760560386830096,
+    "mape_pct": 17.522908907794786,
+    "r2": -0.033807263716681524
+  },
+  "predictors": [
+    "ph",
+    "n_ppm",
+    "p_ppm",
+    "k_ppm",
+    "om_pct",
+    "rain_mm",
+    "temp_c",
+    "humidity_pct",
+    "late_max_c",
+    "hot_days",
+    "rain_temp",
+    "texture"
+  ],
+  "params": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "criterion": "squared_error",
+    "max_depth": 5,
+    "max_features": 0.7,
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 3,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 200,
+    "n_jobs": null,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "ranges": {
+    "ph": [
+      5.3,
+      8.3
+    ],
+    "n_ppm": [
+      1.4,
+      71.1
+    ],
+    "p_ppm": [
+      4.0,
+      157.0
+    ],
+    "k_ppm": [
+      38.0,
+      690.0
+    ],
+    "om_pct": [
+      0.9,
+      7.1
+    ],
+    "rain_mm": [
+      109.15,
+      669.16
+    ],
+    "temp_c": [
+      17.909666666666666,
+      27.99377777777778
+    ],
+    "humidity_pct": [
+      44.81977777777778,
+      82.43844444444444
+    ],
+    "late_max_c": [
+      24.42833333333333,
+      36.559333333333335
+    ],
+    "hot_days": [
+      0.0,
+      79.0
+    ]
+  },
+  "textures": [
+    "Clay",
+    "Clay Loam",
+    "Loam",
+    "Loamy Sand",
+    "Sandy Clay Loam",
+    "Sandy Loam",
+    "Silt Loam",
+    "Silt Loam-Silty Clay Loam",
+    "Silty Clay",
+    "Silty Clay Loam"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "texture": "Loam",
+  "ph": 6.5,
+  "n_ppm": 23,
+  "p_ppm": 38,
+  "k_ppm": 148,
+  "om_pct": 3.8,
+  "rain_mm": 310,
+  "temp_c": 21,
+  "humidity_pct": 75,
+  "late_max_c": 29,
+  "hot_days": 10
+}

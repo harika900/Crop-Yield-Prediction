@@ -1,0 +1,11 @@
+# Tested with Python 3.12. Use the pinned versions to load the included model.
+numpy==2.3.5
+pandas==2.2.3
+scikit-learn==1.8.0
+joblib==1.5.3
+matplotlib==3.10.8
+shap==0.54.1
+mlflow-skinny==3.18.2
+nbformat==5.11.1
+ipython==9.19.1
+ipykernel==7.4.0

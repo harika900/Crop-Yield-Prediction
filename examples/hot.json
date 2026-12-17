@@ -1,0 +1,13 @@
+{
+  "texture": "Sandy Loam",
+  "ph": 6.1,
+  "n_ppm": 12,
+  "p_ppm": 25,
+  "k_ppm": 115,
+  "om_pct": 1.8,
+  "rain_mm": 185,
+  "temp_c": 25,
+  "humidity_pct": 59,
+  "late_max_c": 33,
+  "hot_days": 40
+}

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maize yield forecast • Day 90</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ee;color:#172e25;font:15px/1.5 "Segoe UI",Arial,sans-serif}
+main{max-width:1160px;margin:0 auto;padding:0 28px 36px}nav,.between,.actions{display:flex;justify-content:space-between;align-items:center;gap:16px}
+nav{height:69px;font-size:14px}nav strong{font: bold 23px Georgia,serif;letter-spacing:-1px}nav span{color:#496357}
+.hero{display:flex;gap:6%;align-items:center;padding:31px 4%;background:linear-gradient(90deg,#0f382a 0%,#103c2d 40%,rgba(16,60,45,.96) 50%,rgba(16,60,45,.6) 68%,rgba(16,60,45,.04) 93%),url('data:image/jpeg;base64,%%PHOTO%%') right 58%/55% auto no-repeat;color:#fffef4;border-radius:16px;min-height:182px}
+h1,h2,h3,p{margin:0}h1,h2{font:normal 36px/1.1 Georgia,serif;letter-spacing:-.7px}h2{font-size:26px}h3,.tag{font-size:11px;font-weight:700;letter-spacing:1.45px;text-transform:uppercase}
+.hero p{max-width:310px;font-size:14px;color:#e5ecdd;margin-top:7px}.hero .tag{color:#d7e891}.number{font:normal 58px/1.15 Georgia,serif;letter-spacing:-1.8px}.unit{font-size:19px;margin-left:8px}
+.actions{margin:23px 0 16px;flex-wrap:wrap}.tabs{display:flex;gap:7px;flex-wrap:wrap}
+button,select,input{font:inherit;color:inherit;background:white;border:1px solid #cad4c9;border-radius:7px;padding:8px 12px}button{cursor:pointer;font-weight:600;font-size:13px}
+button:hover{border-color:#237055;background:#f0f6e6}button.current{color:white;background:#17593f;border-color:#17593f}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #96bb6f;outline-offset:2px}
+#reset{background:transparent;border-color:transparent;text-decoration:underline;text-underline-offset:4px}
+.layout{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:start}
+section,details{border-radius:14px;border:1px solid #dee2d8;background:#fff;padding:24px}
+h3{color:#387359;margin:20px 0 10px}small,.small,footer{font-size:13px;color:#566b60}
+.grid{display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:12px 14px}
+label{display:block;font-weight:600;font-size:13px}
+input,select{margin-top:5px;display:block;width:100%;font-size:16px;line-height:22px;font-weight:400;padding:8px 9px;background:#fbfcf9}
+select{height:40px}input:invalid{border-color:#c8733a}.explain .small{margin:8px 0 15px}.bar{display:grid;grid-template-columns:42% 1fr 50px;gap:9px;align-items:center;font-size:13px;margin:10px 0}
+.bar b{text-align:right;font-variant-numeric:tabular-nums}.bar>div{position:relative;height:15px;background:linear-gradient(to right,transparent 49.5%,#a7b6ab 49.5%,#a7b6ab 50.5%,transparent 50.5%)}
+i{position:absolute;display:block;top:2px;height:11px;border-radius:2px}
+ol{font-size:14px;padding-left:20px;margin:9px 0 0}li+li{margin-top:6px}li::marker{color:#186447;font-weight:bold}
+hr{height:1px;background:#e4e6df;border:0;margin:18px 0}
+#warn:not(:empty){margin-top:15px;background:#fff3da;color:#773a13;padding:12px;border-radius:6px;font-size:14px}
+details{margin-top:17px;padding:17px 24px}summary{cursor:pointer;font-weight:600}details p{margin:12px 0}
+footer{padding-top:18px}a{color:inherit}#export:disabled{opacity:.55}.meta{font-size:12px;color:#d7e891;margin-top:4px}
+@media(max-width:890px){.layout{grid-template-columns:1fr}.hero{background-size:auto,60% auto;flex-wrap:wrap}.hero p{max-width:245px}.number{font-size:48px}h1{font-size:30px}}
+@media(max-width:620px){main{padding:0 13px 23px}.hero{display:block;padding:21px;background-size:auto,auto 155%;background-position:center,100% 57%;background-image:linear-gradient(90deg,#103c2d 18%,rgba(16,60,45,.93) 50%,rgba(16,60,45,.42)),url('data:image/jpeg;base64,%%PHOTO%%')}.hero>div+div{margin-top:23px}.hero p{max-width:230px}nav span{font-size:11px}nav strong{font-size:19px}section{padding:18px}.grid{grid-template-columns:1fr 1fr}.bar{font-size:12px}.tabs{gap:5px}button{padding:8px 10px}.actions{gap:8px}.number{font-size:46px}}
+@media print{.actions,#expand,footer{display:none}.layout{grid-template-columns:1fr 1fr}.hero{background:#fff!important;color:#172e25}.hero p,.hero .tag,.meta{color:#172e25}section{padding:14px}body{background:white}main{padding:0}.grid{grid-template-columns:1fr 1fr}i{print-color-adjust:exact}}
+</style></head><body><main>
+<nav><strong>Maize Forecast</strong><span>Genomes to Fields &nbsp; / &nbsp; Research demo</span></nav>
+<header class="hero">
+<div><h1>Day 90 forecast</h1><p>Estimate the average grain yield of a maize trial from soil tests and the first 90 days of weather.</p></div>
+<div aria-live="polite"><div class="tag">Estimated harvest</div><span class="number" id="result">…</span><span class="unit">t/ha</span><div class="meta" id="delta"></div></div>
+</header>
+<div class="actions"><div class="tabs" id="tabs"><button data-idx="0">Sample field</button><button data-idx="1">Hot &amp; dry</button><button data-idx="2">Cool &amp; wet</button></div>
+<div><button id="reset">Reset</button><button id="export">Save result ↓</button></div></div>
+<div class="layout">
+<section><div class="between"><h2>Field profile</h2><small>Updates as you type</small></div>
+<form id="profile"><h3>Soil test</h3><div class="grid" id="soil"></div>
+<h3>Weather · days 1–90</h3><div class="grid" id="climate"></div></form>
+<p class="small" style="margin-top:14px">Use total rain, mean temperature and mean humidity. Count days with highs of at least 32 °C. Late high is the average daily maximum on days 61–90.</p>
+<div role="status" id="warn"></div></section>
+<section class="explain"><h2>What changed the estimate?</h2><p class="small" id="basis"></p>
+<div id="chart"></div><button id="expand">Show all factors</button>
+<hr><h3>Checks for this field</h3><ol id="advice"></ol>
+</section></div>
+<details open><summary>How reliable is the estimate?</summary>
+<p id="performance"></p>
+<p>These North American maize trials do not establish accuracy on Indian farms. SHAP values explain how the model reached this estimate. They cannot tell you how much yield would change after a fertilizer or irrigation treatment.</p>
+</details>
+<details><summary>Data, method and units</summary><p>Each row represents one trial environment in one season. The model uses 2015–2022 data, with rolling year validation in 2019–2022. All soil reports must be available by day 90. N, P and K mean nitrate nitrogen, Mehlich III phosphorus and potassium in parts per million. Organic matter is measured by loss on ignition. One tonne per hectare equals one Mg/ha.</p>
+<p>Local explanations use path-dependent tree SHAP. Texture contributions sum across the encoded categories. The rainfall × temperature term is a separate feature. The sample profiles are hypothetical. Settings stay in this browser and the saved result is a JSON file.</p></details>
+<footer>Data from <a href="https://doi.org/10.25739/78mn-4394">G2F 2024 and NASA POWER</a> · <a href="https://commons.wikimedia.org/wiki/File:Maize_field,_Arlington.jpg">Arlington maize photograph, CC0</a> · Offline demonstration</footer>
+</main>
+<script>
+const D=%%DATA%%;
+const $=id=>document.getElementById(id);
+const inputs={texture:'Texture',ph:'pH',om_pct:'Organic matter (%)',n_ppm:'N (ppm)',p_ppm:'P (ppm)',k_ppm:'K (ppm)',rain_mm:'Rain (mm)',temp_c:'Mean temp (°C)',humidity_pct:'Humidity (%)',hot_days:'Hot days',late_max_c:'Late high (°C)'};
+let selected=0,all=false,last=null;
+Object.entries(inputs).forEach(([k,label],i)=>{
+ const el=document.createElement('label');el.textContent=label;
+ const ctl=document.createElement(k==='texture'?'select':'input');ctl.id=k;ctl.required=true;
+ if(k==='texture')D.info.textures.forEach(t=>ctl.add(new Option(t,t)));
+ else{ctl.type='number';ctl.min=D.limits[k][0];ctl.max=D.limits[k][1];ctl.step=k==='hot_days'?1:'any'}
+ el.append(ctl);$(i<6?'soil':'climate').append(el);
+});
+const factorial=[1,1,2,6,24,120,720,5040,40320];
+// Exact path-dependent SHAP for shallow trees. A leaf depends only on its
+// distinct path features. For an absent feature, use the training branch fraction.
+function explain(row){
+ const numeric=D.fields.map(f=>f==='rain_temp'?row.rain_mm*row.temp_c:row[f]);
+ const x=[...numeric,...D.categories.map(v=>+(v===row.texture))].map(Math.fround);
+ const effects=Array(x.length).fill(0);
+ let y=D.base,base=D.base;
+ for(const tree of D.trees){
+   base+=tree[0][4]*D.scale;
+   let j=0;
+   while(tree[j][0]>=0){let [l,r,k,t]=tree[j];j=x[k]<=t?l:r}
+   y+=D.scale*tree[j][4];
+   function walk(i,path){
+     const [l,r,k,t,val,weight]=tree[i];
+     if(l>=0){
+       const pick=x[k]<=t?l:r;
+       for(const child of [l,r]){
+         const next=new Map(path),[a,b]=path.get(k)||[1,1];
+         next.set(k,[a*tree[child][5]/weight,b*+(pick===child)]);
+         walk(child,next);
+       }
+       return;
+     }
+     const list=Array.from(path),m=list.length;
+     for(let h=0;h<m;h++){
+       const [idx,[p,q]]=list[h];let sum=0;
+       for(let mask=0;mask<1<<m;mask++){
+         if(mask&(1<<h))continue;
+         let v=1,count=0;
+         for(let a=0;a<m;a++)if(a!==h){
+           const known=(mask>>a)&1;v*=list[a][1][known];count+=known;
+         }
+         sum+=v*factorial[count]*factorial[m-1-count]/factorial[m];
+       }
+       effects[idx]+=D.scale*val*(q-p)*sum;
+     }
+   }
+   walk(0,new Map());
+ }
+ const impact=Object.fromEntries(D.fields.map((f,i)=>[f,effects[i]]));
+ impact.texture=effects.slice(D.fields.length).reduce((a,b)=>a+b,0);
+ return {y,base,impact};
+}
+const sign=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(2);
+function update(){
+ let row={},warnings=[];
+ for(const k of Object.keys(inputs)){
+   const el=$(k);
+   if(!el.validity.valid)return invalid('Check '+inputs[k]+'. Enter '+(k==='hot_days'?'a whole number':'a value')+' between '+el.min+' and '+el.max+'.');
+   if(k==='texture')row[k]=el.value;
+   else{
+     const v=el.valueAsNumber;row[k]=v;
+     const [lo,hi]=D.info.ranges[k];
+     if(v<lo||v>hi)warnings.push(D.labels[k]+' falls outside the training range ('+lo.toFixed(2)+' to '+hi.toFixed(2)+').');
+   }
+ }
+ if((row.hot_days===0&&row.late_max_c>=32)||(row.hot_days===90&&row.late_max_c<32))
+   return invalid('Check the hot day count against the late average high.');
+ const {y,base,impact}=explain(row);
+ const sorted=Object.keys(impact).sort((a,b)=>Math.abs(impact[b])-Math.abs(impact[a]));
+ const tips=[D.fields.slice(0,5),D.fields.slice(5)].map(group=>D.checks[sorted.find(k=>group.includes(k))]);
+ $('advice').innerHTML=tips.map(t=>'<li>'+t+'</li>').join('');
+ $('result').textContent=y.toFixed(2);$('delta').textContent=sign(y-base)+' t/ha from the model baseline';
+ $('basis').textContent='SHAP contributions in t/ha from a baseline of '+base.toFixed(2)+'. Green adds to the estimate. Brown subtracts.';
+ const magnitude=Math.abs(impact[sorted[0]])||1;
+ $('chart').innerHTML=sorted.slice(0,all?12:5).map(k=>{
+   const v=impact[k],w=49*Math.abs(v)/magnitude;
+   return '<div class="bar"><span>'+D.labels[k]+'</span><div><i style="width:'+w+'%;left:'+(v>=0?50:50-w)+'%;background:'+(v>=0?'#217551':'#ad5727')+'"></i></div><b>'+sign(v)+'</b></div>'
+ }).join('');
+ $('warn').textContent=warnings.join(' ');$('export').disabled=false;$('expand').hidden=false;
+ $('expand').textContent=all?'Show top five':'Show all factors';
+ last={profile:row,yield_t_ha:y,baseline_t_ha:base,shap_t_ha:impact,checks:tips,warnings,scope:$('performance').textContent};
+}
+function invalid(msg){
+ last=null;$('warn').textContent=msg;$('result').textContent='—';$('export').disabled=true;$('expand').hidden=true;
+ for(let id of ['delta','chart','advice','basis'])$(id).textContent='';
+}
+function highlight(i){document.querySelectorAll('[data-idx]').forEach(el=>{let on=+el.dataset.idx===i;el.classList.toggle('current',on);el.setAttribute('aria-pressed',on)})}
+function profile(i){selected=i;for(const [k,v] of Object.entries(D.profiles[i]))$(k).value=v;highlight(i);update()}
+$('tabs').onclick=e=>{if(e.target.dataset.idx!==undefined)profile(+e.target.dataset.idx)};
+$('reset').onclick=()=>profile(selected);
+$('profile').oninput=()=>{highlight(-1);update()};$('profile').onsubmit=e=>e.preventDefault();
+$('expand').onclick=()=>{all=!all;update()};
+$('export').onclick=()=>{if(!last)return;const a=document.createElement('a');a.download='maize-result.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(last,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+const M=D.info.test;
+$('performance').textContent=D.info.selected+' averaged an absolute error of '+M.mae.toFixed(2)+' t/ha on '+D.info.test_rows+' trials from 2023. Test R² was '+M.r2.toFixed(3)+'. The model missed several high yields. Use it for demonstrations only.';
+profile(0);
+</script></body></html>
